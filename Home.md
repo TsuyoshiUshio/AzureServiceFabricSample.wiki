@@ -55,3 +55,49 @@ Program.cs
 ```
 [Code Sample](https://github.com/TsuyoshiUshio/AzureServiceFabricSample/blob/b69faef100b87b2d4ca41942c5230472d229d78e/Chapter02/CalculatorApplication/CalculatorService/CalculatorService.cs#L22-L34)
 
+3. Chapter 2 The third version
+---
+
+### P42: CreateServiceInstanceListeners()
+
+```
+        protected override IEnumerable<ServiceInstanceListener> CreateServiceInstanceListeners()
+        {
+            return new[]
+            {
+                new ServiceInstanceListener(context =>
+                    new WcfCommunicationListener<ICalculatorService>(
+                        wcfServiceObject:this,
+                        serviceContext:context,
+                        endpointResourceName: "ServiceEndpoint",
+                        listenerBinding: WcfUtility.CreateTcpListenerBinding()
+                    )
+            )};
+        }
+```
+[Code Sample](https://github.com/TsuyoshiUshio/AzureServiceFabricSample/blob/master/Chapter02/CalculatorApplication/CalculatorService/CalculatorService.cs#L39-L51)
+
+### P48: OpenAsync
+
+This revision is enable us to route `http://localhost:80/webapp/api/...` as the book says.
+
+```
+        public OwinCommunicationListener(IOwinAppBuilder startup, ServiceContext serviceContext, string appRoot)
+        {
+            this.startup = startup;
+            this.serviceContext = serviceContext;
+            this.appRoot = appRoot;
+        }
+```
+
+```
+        public Task<string> OpenAsync(CancellationToken cancellationToken)
+        {
+            EndpointResourceDescription serviceEndpoint = this.serviceContext.CodePackageActivationContext.GetEndpoint("ServiceEndpoint");
+            int port = serviceEndpoint.Port;
+            this.listeningAddress = String.Format("http://+:{0}/{1}/", port, appRoot);
+                             :
+```
+[Code Sample](https://github.com/TsuyoshiUshio/AzureServiceFabricSample/blob/master/Chapter02/WebCalculatorApplication/WebCalculatorService/OwinCommunicationListener.cs#L54)
+
+
