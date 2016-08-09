@@ -101,3 +101,5 @@ This revision is enable us to route `http://localhost:80/webapp/api/...` as the 
 [Code Sample](https://github.com/TsuyoshiUshio/AzureServiceFabricSample/blob/master/Chapter02/WebCalculatorApplication/WebCalculatorService/OwinCommunicationListener.cs#L54)
 
 
+This document is now up to Chapter 2. However, I've done up to Chapter 4 already. Enjoy via code until adding more info.
+[Release notes for versioned sample](https://github.com/TsuyoshiUshio/AzureServiceFabricSample/releases)
