@@ -103,3 +103,14 @@ This revision is enable us to route `http://localhost:80/webapp/api/...` as the 
 
 This document is now up to Chapter 2. However, I've done up to Chapter 4 already. Enjoy via code until adding more info.
 [Release notes for versioned sample](https://github.com/TsuyoshiUshio/AzureServiceFabricSample/releases)
+
+5. Chapter 5 Code package
+---
+The code of the book works fine. However, we have a pitfall.
+
+The batch file(cmd)'s default character encoding is different from Visual Studio.
+If you create cmd file via Visual Studio, it might be UTF-8 with BOM. In Japan, cmd's character encoding default is Shift_JIS.
+
+The cmd will execute in Shift_JIS.  Please check your default encoding of batch files of  your country.
+
+[Code Sample](https://github.com/TsuyoshiUshio/AzureServiceFabricSample/blob/edf251645fece81a91031ad12da3beef58e48477/Chapter05/ConsoleRedirectTestApplication/ConsoleRedirect/PackageRoot/Code/scripts/test.cmd)
