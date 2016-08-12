@@ -114,3 +114,20 @@ If you create cmd file via Visual Studio, it might be UTF-8 with BOM. In Japan, 
 The cmd will execute in Shift_JIS.  Please check your default encoding of batch files of  your country.
 
 [Code Sample](https://github.com/TsuyoshiUshio/AzureServiceFabricSample/blob/edf251645fece81a91031ad12da3beef58e48477/Chapter05/ConsoleRedirectTestApplication/ConsoleRedirect/PackageRoot/Code/scripts/test.cmd)
+
+6. Chapter 5 Data package
+---
+
+P99 Data package 4. 
+
+```
+            while (!cancellationToken.IsCancellationRequested)
+            {
+                var dataPackage = this.Context.CodePackageActivationContext.GetDataPackageObject("TestData");
+                var text = File.ReadAllText(Path.Combine(dataPackage.Path, "data.txt"));
+                ServiceEventSource.Current.ServiceMessage(this, text);
+                await Task.Delay(TimeSpan.FromSeconds(5), cancellationToken);
+            }
+```
+
+[Code Sample](https://github.com/TsuyoshiUshio/AzureServiceFabricSample/blob/5691b7c8ecd441818d8566300b7510fcacf3e11d/Chapter05/ConsoleRedirectTestApplication/ConsoleRedirect/ConsoleRedirect.cs#L40-L46)
